@@ -19,4 +19,4 @@ Game Over  </br>
 
 ## Building
 Requirements:
-* Unity 2020.3.38f1
+* Unity 6000.7.0f1
