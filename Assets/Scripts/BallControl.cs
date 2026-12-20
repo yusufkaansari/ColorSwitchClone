@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ColorSwitch
 {
@@ -42,18 +43,14 @@ namespace ColorSwitch
         }
         private void TouchControl()
         {
-            if (Input.touchCount > 0)
+            if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame)
             {
-                Touch touch = Input.GetTouch(0);
-                if (touch.phase == TouchPhase.Began)
-                {
-                    _canZiplama = true;
-                }
+                _canZiplama = true;
             }
         }
         private void MouseControl()
         {
-            if (Input.GetMouseButtonDown(0) && _timer.IsDone())
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && _timer.IsDone())
             {
                 _canZiplama = true;
             }

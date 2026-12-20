@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 namespace ColorSwitch
 {
@@ -36,7 +37,13 @@ namespace ColorSwitch
         }
         private void Update()
         {
-            if (Input.anyKeyDown && !_gameManager.isGameStarted && _openingPanel.activeSelf)
+            bool anyKeyDown =
+                (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame) ||
+                (Mouse.current != null && (Mouse.current.leftButton.wasPressedThisFrame ||
+                                           Mouse.current.rightButton.wasPressedThisFrame ||
+                                           Mouse.current.middleButton.wasPressedThisFrame));
+
+            if (anyKeyDown && !_gameManager.isGameStarted && _openingPanel.activeSelf)
             {
                 _gameManager.ContinueGame();
                 _openingPanel.SetActive(false);
